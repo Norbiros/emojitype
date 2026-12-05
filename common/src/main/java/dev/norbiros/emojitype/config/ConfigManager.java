@@ -4,7 +4,9 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 import dev.norbiros.emojitype.EmojiType;
+import dev.norbiros.emojitype.packs.DefaultPackGenerator;
 import dev.norbiros.emojitype.packs.PackLoader;
+import dev.norbiros.emojitype.packs.types.BundledPack;
 import dev.norbiros.emojitype.packs.types.LocalPack;
 
 import java.io.IOException;
@@ -156,6 +158,10 @@ public class ConfigManager {
 
         // Disable all default packs
         config.enabledPacks.clear();
+        // Created up front so DefaultPackGenerator does not treat them as new and enable them
+        for (String packFileName : DefaultPackGenerator.DEFAULT_PACK_FILES) {
+            BundledPack.copyBundledPackToLocal(packFileName, false);
+        }
 
         // Create legacy pack
         LocalPack legacyPack = new LocalPack();

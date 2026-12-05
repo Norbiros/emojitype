@@ -1,6 +1,7 @@
 package dev.norbiros.emojitype.packs;
 
 import dev.norbiros.emojitype.EmojiType;
+import dev.norbiros.emojitype.config.ConfigManager;
 import dev.norbiros.emojitype.packs.types.BundledPack;
 
 import java.io.IOException;
@@ -24,11 +25,18 @@ public class DefaultPackGenerator {
                 EmojiType.LOGGER.info("Created emoji packs directory: {}", PackLoader.PACKS_DIRECTORY);
             }
 
+            ConfigManager.Config config = EmojiType.getConfig();
+            boolean configChanged = false;
+
             for (String packFileName : DEFAULT_PACK_FILES) {
                 Path packFile = PackLoader.PACKS_DIRECTORY.resolve(packFileName);
-                if (!Files.exists(packFile)) {
-                    BundledPack.copyBundledPackToLocal(packFileName, false);
+                if (!Files.exists(packFile) && BundledPack.copyBundledPackToLocal(packFileName, false)) {
+                    configChanged |= config.enabledPacks.add(packFileName);
                 }
+            }
+
+            if (configChanged) {
+                ConfigManager.save(config);
             }
         } catch (IOException e) {
             EmojiType.LOGGER.error("Failed to generate default packs", e);

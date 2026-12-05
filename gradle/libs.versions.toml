@@ -2,15 +2,15 @@
 # https://linkie.shedaniel.me/dependencies
 
 [versions]
-minecraft = "26.2"
-fabric-loader = "0.19.3"
-neoforge = "26.2.0.7-beta"
-modmenu = "20.0.0-alpha.1"
+minecraft = "26.3"
+fabric-loader = "0.20.1"
+neoforge = "26.3.0.119"
+modmenu = "21.0.2"
 snakeyaml = "2.5"
 shadow = "8.3.5"
-architectury-plugin = "3.5.169"
-architectury-loom = "1.17.487"
-mod-publish-plugin = "2.1.1"
+architectury-plugin = "3.5.170"
+architectury-loom = "1.17.495"
+mod-publish-plugin = "2.2.1"
 
 [libraries]
 minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }

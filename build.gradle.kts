@@ -36,10 +36,11 @@ subprojects {
             "META-INF/neoforge.mods.toml",
         )
 
+        val minecraftMinVersion = project.property("minecraft_min_version")
         val replaceProperties = mapOf(
             "version" to project.property("mod_version"),
-            "fabric_minecraft_version_range" to project.property("fabric_minecraft_version_range"),
-            "neo_version_range" to project.property("neo_minecraft_version_range"),
+            "fabric_minecraft_version_range" to ">=$minecraftMinVersion",
+            "neo_version_range" to "[$minecraftMinVersion,)",
             "fabric_loader_version" to rootLibs.versions.fabric.loader.get(),
             "modmenu_version" to rootLibs.versions.modmenu.get(),
         )
@@ -106,12 +107,15 @@ publishMods {
 
     val fabricJar = project(":fabric").tasks.named<Jar>("shadowJar")
     val neoforgeJar = project(":neoforge").tasks.named<Jar>("shadowJar")
-    val mcVersion = libs.versions.minecraft.get()
+    val minecraftMinVersion = project.property("minecraft_min_version") as String
 
     val modrinthOptions = modrinthOptions {
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
         projectId = "q7vRRpxU"
-        minecraftVersions.add(mcVersion)
+        minecraftVersionRange {
+            start = minecraftMinVersion
+            end = "latestRelease"
+        }
     }
 
     modrinth("modrinthFabric") {
@@ -129,7 +133,10 @@ publishMods {
     val curseforgeOptions = curseforgeOptions {
         accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
         projectId = "574752"
-        minecraftVersions.add(mcVersion)
+        minecraftVersionRange {
+            start = minecraftMinVersion
+            end = "latestRelease"
+        }
         client = true
         server = true
     }

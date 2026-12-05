@@ -102,12 +102,24 @@ allprojects {
 }
 
 publishMods {
+    val minecraftMinVersion = project.property("minecraft_min_version") as String
+    val modVersion = project.property("mod_version") as String
+
     changelog = providers.environmentVariable("CHANGELOG").orElse("")
     type = STABLE
+    displayName = "EmojiType ${modVersion.substringBefore('-')} $minecraftMinVersion+"
 
-    val fabricJar = project(":fabric").tasks.named<Jar>("shadowJar")
-    val neoforgeJar = project(":neoforge").tasks.named<Jar>("shadowJar")
-    val minecraftMinVersion = project.property("minecraft_min_version") as String
+    val fabricOptions = publishOptions {
+        file = project(":fabric").tasks.named<Jar>("shadowJar").flatMap { it.archiveFile }
+        version = "$modVersion-fabric"
+        modLoaders.addAll("fabric", "quilt")
+    }
+
+    val neoforgeOptions = publishOptions {
+        file = project(":neoforge").tasks.named<Jar>("shadowJar").flatMap { it.archiveFile }
+        version = "$modVersion-neoforge"
+        modLoaders.add("neoforge")
+    }
 
     val modrinthOptions = modrinthOptions {
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
@@ -116,18 +128,6 @@ publishMods {
             start = minecraftMinVersion
             end = "latestRelease"
         }
-    }
-
-    modrinth("modrinthFabric") {
-        from(modrinthOptions)
-        file = fabricJar.flatMap { it.archiveFile }
-        modLoaders.add("fabric")
-    }
-
-    modrinth("modrinthNeoForge") {
-        from(modrinthOptions)
-        file = neoforgeJar.flatMap { it.archiveFile }
-        modLoaders.add("neoforge")
     }
 
     val curseforgeOptions = curseforgeOptions {
@@ -141,15 +141,21 @@ publishMods {
         server = true
     }
 
+    modrinth("modrinthFabric") {
+        from(modrinthOptions, fabricOptions)
+        optional("modmenu")
+    }
+
+    modrinth("modrinthNeoForge") {
+        from(modrinthOptions, neoforgeOptions)
+    }
+
     curseforge("curseforgeFabric") {
-        from(curseforgeOptions)
-        file = fabricJar.flatMap { it.archiveFile }
-        modLoaders.add("fabric")
+        from(curseforgeOptions, fabricOptions)
+        optional("modmenu")
     }
 
     curseforge("curseforgeNeoForge") {
-        from(curseforgeOptions)
-        file = neoforgeJar.flatMap { it.archiveFile }
-        modLoaders.add("neoforge")
+        from(curseforgeOptions, neoforgeOptions)
     }
 }

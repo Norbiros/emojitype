@@ -13,7 +13,8 @@ public class DefaultPackGenerator {
     public static final String[] DEFAULT_PACK_FILES = {
             "minecraft.yaml",
             "text_art_faces.yaml",
-            "letters.yaml"
+            "letters.yaml",
+            "arrows.yaml"
     };
 
     public static void generateDefaultPacks() {

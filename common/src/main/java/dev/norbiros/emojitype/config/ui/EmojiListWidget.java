@@ -141,7 +141,7 @@ public class EmojiListWidget extends ContainerObjectSelectionList<EmojiListWidge
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor context, int mouseX, int mouseY, boolean hovered, float tickDelta) {
+        public void extractContent(GuiGraphicsExtractor context, boolean hovered) {
             int rowX = this.getX();
             int rowY = this.getY();
             int rowWidth = this.parentWidget.getRowWidth();
@@ -178,10 +178,10 @@ public class EmojiListWidget extends ContainerObjectSelectionList<EmojiListWidge
             removeButton.setX(removeX);
             removeButton.setY(rowY + Math.max(0, (rowHeight - BUTTON_SIZE) / 2));
 
-            emojiField.extractRenderState(context, mouseX, mouseY, tickDelta);
-            codeField.extractRenderState(context, mouseX, mouseY, tickDelta);
-            addButton.extractRenderState(context, mouseX, mouseY, tickDelta);
-            removeButton.extractRenderState(context, mouseX, mouseY, tickDelta);
+            emojiField.extractRenderState(context);
+            codeField.extractRenderState(context);
+            addButton.extractRenderState(context);
+            removeButton.extractRenderState(context);
         }
     }
 }

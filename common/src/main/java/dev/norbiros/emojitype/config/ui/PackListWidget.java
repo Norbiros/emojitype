@@ -100,7 +100,7 @@ public class PackListWidget extends ContainerObjectSelectionList<PackListWidget.
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor context, int mouseX, int mouseY, boolean hovered, float tickDelta) {
+        public void extractContent(GuiGraphicsExtractor context, boolean hovered) {
             Minecraft client = Minecraft.getInstance();
 
             int rowX = this.getX();
@@ -190,8 +190,8 @@ public class PackListWidget extends ContainerObjectSelectionList<PackListWidget.
                     statsColor
             );
 
-            enabledCheckbox.extractRenderState(context, mouseX, mouseY, tickDelta);
-            editButton.extractRenderState(context, mouseX, mouseY, tickDelta);
+            enabledCheckbox.extractRenderState(context);
+            editButton.extractRenderState(context);
         }
     }
 }

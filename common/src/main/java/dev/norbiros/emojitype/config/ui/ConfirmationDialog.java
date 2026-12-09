@@ -57,8 +57,8 @@ public class ConfirmationDialog extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(context, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor context) {
+        super.extractRenderState(context);
 
         int titleX = (this.width - this.font.width(this.title)) / 2;
         context.text(this.font, this.title, titleX, 15, UIColors.WHITE, false);

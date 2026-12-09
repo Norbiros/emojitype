@@ -10,8 +10,7 @@
     "CommandSuggestionsMixin",
     "EditBoxMixin",
     "MultilineTextFieldMixin",
-    "SuggestionsListMixin",
-    "TextFieldHelperMixin"
+    "SuggestionsListMixin"
   ],
   "injectors": {
     "defaultRequire": 1

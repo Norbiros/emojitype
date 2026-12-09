@@ -62,8 +62,8 @@ public class PackEditorScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(context, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor context) {
+        super.extractRenderState(context);
 
         String typeLabel = pack.getPackType().getTranslatedLabel().getString();
         int emojiCount = this.body != null ? this.body.children().size() : (pack.getEmojis() != null ? pack.getEmojis().size() : 0);

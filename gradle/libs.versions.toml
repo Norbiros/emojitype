@@ -2,10 +2,10 @@
 # https://linkie.shedaniel.me/dependencies
 
 [versions]
-minecraft = "26.3"
+minecraft = "26.4"
 fabric-loader = "0.20.1"
-neoforge = "26.3.0.119"
-modmenu = "21.0.2"
+neoforge = "26.4.0.2-beta"
+modmenu = "22.0.0-rc.1"
 snakeyaml = "2.5"
 shadow = "8.3.5"
 architectury-plugin = "3.5.170"

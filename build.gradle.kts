@@ -138,7 +138,6 @@ publishMods {
             end = "latestRelease"
         }
         client = true
-        server = true
     }
 
     modrinth("modrinthFabric") {
